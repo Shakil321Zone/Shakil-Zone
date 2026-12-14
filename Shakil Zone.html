@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shakil Zone</title>
+<meta name="claude:search" content="Shakil Zone is a personal social-media style website with a Home feed, Photo gallery, Video gallery, About and Contact pages. The brand name zooms in and out. Visitors can upload and download photos and videos, zoom into pictures, like and comment on posts, search the feed, set a profile picture and cover, and change theme, accent and background colors from a floating color button. It works on PC and phone, and syncs photos, videos and posts across devices for the same account. Downloading photos and videos requires logging in with an email and password. An Edit panel lets the owner edit text, photos, videos, the menu bar, tables with rows and columns, colors and design. A Settings control panel manages the whole site: accounts, content, menu bar, design, downloads, uploads, site lock and backups.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#1c1e21;--muted:#65676b;--card:rgba(255,255,255,.92);--line:#d8dadf;--brand:#1877f2;--brand-ink:#fff;--bar:rgba(255,255,255,.95);--page:#f0f2f5;--glass:rgba(255,255,255,.42);--glassline:rgba(255,255,255,.6);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e4e6eb;--muted:#a8abb0;--card:rgba(36,37,38,.92);--line:#3e4042;--brand:#4599ff;--brand-ink:#0b0c0d;--bar:rgba(36,37,38,.96);--page:#18191a;--glass:rgba(30,30,30,.45);--glassline:rgba(255,255,255,.18)}}
+:root[data-theme="dark"]{--page:#18191a;--glass:rgba(30,30,30,.45);--glassline:rgba(255,255,255,.18);--ink:#e4e6eb;--muted:#a8abb0;--card:rgba(36,37,38,.92);--line:#3e4042;--brand:#4599ff;--brand-ink:#0b0c0d;--bar:rgba(36,37,38,.96)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:var(--fs,15px)/1.45 var(--font,system-ui),-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg,var(--page));background-attachment:fixed;background-size:cover;background-position:center;min-height:100vh}
+.logo{font-size:27px;background:linear-gradient(90deg,var(--brand),#e91e8c,#ff9800);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;transform-origin:left center;animation:zoomName 2.4s ease-in-out infinite}
+.logo:hover{animation-play-state:paused;transform:scale(1.25)}
+@keyframes zoomName{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:var(--brand);color:var(--brand-ink);font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:8}
+.post img{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:30;display:grid;place-items:center;overflow:auto;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:96vw;max-height:92vh;transition:transform .25s;cursor:zoom-in}
+#lb img.z{transform:scale(2);cursor:zoom-out}
+.cover{height:140px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#764ba2) center/cover}
+.pr{display:flex;gap:12px;align-items:flex-end;margin:-36px 0 8px 12px}
+.pav{width:84px;height:84px;border-radius:50%;border:4px solid var(--card);background:var(--brand) center/cover;color:var(--brand-ink);display:grid;place-items:center;font:800 34px system-ui;flex:none}
+.pn{font-size:20px}.stat{color:var(--muted);font-size:13px}
+.tb{border-collapse:collapse;width:100%}.tb td{border:1px solid var(--line);padding:8px;min-width:70px}.editing .tb td{outline:1px dashed var(--brand)}
+.ed{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.ed label{display:block;font-size:13px;margin:4px 0}.ed input[type=range],#tp input[type=range]{width:100%}
+dialog{max-height:88vh;overflow:auto}.tabs .btn{flex:1}.noanim .logo{animation:none}
+.strip{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.strip img,.strip video{height:110px;width:auto;max-width:200px;border-radius:8px;object-fit:cover;flex:none;background:#000;cursor:zoom-in}
+header{background:transparent;border:0;backdrop-filter:none;padding:0 8px}
+.bar{margin:8px auto;border-radius:16px;background:var(--glass);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid var(--glassline);box-shadow:0 4px 18px rgba(0,0,0,.18)}
+@media (max-width:600px){.bar{padding:6px 8px}nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}#loginBtn,#setBtn{order:2}nav a{white-space:nowrap;padding:8px 10px}.logo{font-size:24px}.grid{grid-template-columns:repeat(2,1fr)}main{padding:0 8px 84px}.cover{height:110px}input,textarea{font-size:16px!important}}
+@media (pointer:coarse){.btn.sm{padding:9px 12px}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bar);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar{max-width:980px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;color:var(--brand);letter-spacing:-.5px;margin-right:auto;text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a,nav button{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+nav a:hover,nav button:hover{background:var(--line)}
+nav a.on{color:var(--brand);box-shadow:inset 0 -3px var(--brand);border-radius:8px 8px 0 0}
+main{max-width:680px;margin:18px auto;padding:0 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r,12px);padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{margin:0 0 10px}
+textarea,input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.post-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800}
+.post-h small{color:var(--muted);display:block}
+.post img,.post video{width:100%;max-height:520px;object-fit:contain;background:#000;border-radius:8px;margin-top:8px;display:block}
+.acts{display:flex;gap:6px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;flex-wrap:wrap}
+.cm{margin-top:8px;font-size:14px}.cm p{margin:4px 0;background:var(--line);padding:6px 10px;border-radius:14px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.grid .post{margin:0}.grid img,.grid video{height:150px;object-fit:cover}
+.empty{text-align:center;color:var(--muted);padding:30px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bar);color:var(--ink);max-width:420px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sw button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;display:none;z-index:20}
+</style>
+<style id="dyn"></style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">Shakil Zone</a>
+<nav>
+<a href="#home" data-p="home">Home</a><a href="#photo" data-p="photo">Photo</a><a href="#video" data-p="video">Video</a><a href="#about" data-p="about">About</a><a href="#contact" data-p="contact">Contact</a>
+</nav><button class="btn sm" id="loginBtn">🔐 Login</button><button class="btn alt sm" id="setBtn" aria-label="Settings">⚙ Settings</button></div></header>
+<main id="main"></main>
+<footer id="ft" style="text-align:center;color:var(--muted);padding:0 12px 90px;font-size:13px"></footer>
+
+<dialog id="dlg">
+<h3 style="margin-top:0">🎨 Colors &amp; Background</h3>
+<div>Theme</div>
+<div class="row"><button class="btn alt sm" data-t="light">☀ Light</button><button class="btn alt sm" data-t="dark">🌙 Dark</button><button class="btn alt sm" data-t="auto">Auto</button></div>
+<div style="margin-top:10px">Accent color</div>
+<div class="sw" id="acc"></div>
+<div>Background</div>
+<div class="sw" id="sw"></div>
+<div>Your own color <input type="color" id="col" value="#f0f2f5"></div>
+<div class="row"><label class="btn alt sm">Upload background picture<input type="file" id="bgf" accept="image/*" hidden></label></div>
+<div class="row"><button class="btn alt sm" id="bgReset">Reset</button><button class="btn sm" id="bgClose" style="margin-left:auto">Done</button></div>
+</dialog>
+<button class="fab" id="fab" aria-label="Edit">✏</button>
+<dialog id="ed" style="max-width:560px">
+<div class="row" style="justify-content:space-between;margin:0"><h3 style="margin:0">⚙ Settings · Full control</h3><button class="btn sm" id="edx">Done</button></div>
+<label class="row"><input type="checkbox" id="em"> <b>Edit mode</b> <span style="color:var(--muted);font-size:13px">edit posts, photos, videos, text and tables on the page</span></label>
+<div class="row tabs" id="tabs"><button class="btn sm" data-tab="general">General</button><button class="btn alt sm" data-tab="menu">Menu bar</button><button class="btn alt sm" data-tab="color">Colors</button><button class="btn alt sm" data-tab="design">Design</button><button class="btn alt sm" data-tab="content">Content</button><button class="btn alt sm" data-tab="table">Table</button><button class="btn alt sm" data-tab="users">Users</button><button class="btn alt sm" data-tab="backup">Backup</button></div>
+<div id="tp"></div>
+</dialog>
+<dialog id="st" style="max-width:480px"><div class="row" style="justify-content:space-between;margin:0"><h3 style="margin:0">⚙ Settings</h3><button class="btn sm" id="stx">Done</button></div></dialog>
+<dialog id="auth"><h3 style="margin-top:0" id="at">🔐 Login</h3>
+<p style="margin:0 0 8px;color:var(--muted);font-size:13px">Log in to download photos and videos.</p>
+<input type="email" id="ae" placeholder="Email" autocomplete="email">
+<div class="row"><input type="password" id="ap" placeholder="Password" autocomplete="current-password"></div>
+<div class="row"><button class="btn" id="ago">Login</button><button class="btn alt" id="asw">Create account</button><button class="btn alt sm" id="ax" style="margin-left:auto">Close</button></div>
+<div id="am" style="color:var(--muted);font-size:13px;margin-top:8px"></div></dialog>
+<div id="lb" hidden><img alt=""></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var main=$('#main'),toastEl=$('#toast');
+function toast(t){toastEl.textContent=t;toastEl.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){toastEl.style.display='none'},2600)}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+/* storage: IndexedDB for files, with in-memory fallback */
+var db=null,mem=[],memKv={},nextId=1;
+function open(){return new Promise(function(res){
+ try{var r=indexedDB.open('shakilzone',1);
+ r.onupgradeneeded=function(){var d=r.result;d.createObjectStore('items',{keyPath:'id',autoIncrement:true});d.createObjectStore('kv',{keyPath:'k'})};
+ r.onsuccess=function(){db=r.result;res()};r.onerror=function(){res()}}catch(e){res()}})}
+function tx(store,mode,fn){return new Promise(function(res){
+ if(!db)return res(fn(null));
+ var t=db.transaction(store,mode),s=t.objectStore(store),out=fn(s);
+ t.oncomplete=function(){res(out&&out.result!==undefined?out.result:out)};t.onerror=function(){res()}})}
+function lAll(){if(!db)return Promise.resolve(mem.slice());return new Promise(function(res){var q=db.transaction('items').objectStore('items').getAll();q.onsuccess=function(){res(q.result)};q.onerror=function(){res([])}})}
+function lPut(it){if(!db){if(!it.id)it.id=nextId++;var i=mem.findIndex(function(x){return x.id===it.id});if(i<0)mem.push(it);else mem[i]=it;return Promise.resolve()}return tx('items','readwrite',function(s){return s.put(it)})}
+function lDel(id){if(!db){mem=mem.filter(function(x){return x.id!==id});return Promise.resolve()}return tx('items','readwrite',function(s){s.delete(id)})}
+function lGet(k){if(!db)return Promise.resolve(memKv[k]);return new Promise(function(res){var q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result&&q.result.v)};q.onerror=function(){res()}})}
+function lSet(k,v){if(!db){memKv[k]=v;return Promise.resolve()}return tx('kv','readwrite',function(s){s.put({k:k,v:v})})}
+function lDelKv(k){if(!db){delete memKv[k];return Promise.resolve()}return tx('kv','readwrite',function(s){s.delete(k)})}
+
+/* cloud sync: same account on PC and phone; falls back to this device */
+var cl=null;
+function newId(){return 'i'+Date.now()+Math.floor(Math.random()*1e4)}
+function clean(it){var o={};Object.keys(it).forEach(function(k){if(['id','url','blob','_u'].indexOf(k)<0)o[k]=it[k]});return o}
+function allItems(){if(!cl)return lAll();return cl.db.collection('items').get().then(function(s){return s.docs.map(function(d){var x=JSON.parse(JSON.stringify(d.data()));x.id=d.id;if(x.asset)x.url='/_blob/'+x.asset;return x})})}
+function putItem(it){if(!cl)return lPut(it);return cl.db.doc('items/'+(it.id||newId())).set(clean(it))}
+function delItem(id,it){if(!cl)return lDel(id);if(it&&it.asset)cl.assets.delete(it.asset).catch(function(){});return cl.db.doc('items/'+id).delete()}
+function getKv(k){if(!cl)return lGet(k);return cl.db.doc('kv/'+k).get().then(function(s){var d=s.exists&&s.data();if(!d)return;return d.asset?{url:'/_blob/'+d.asset}:(d.v===undefined?undefined:JSON.parse(JSON.stringify(d.v)))})}
+function setKv(k,v){if(!cl)return lSet(k,v);var f=v instanceof Blob?v:(v&&v.blob);var ref=cl.db.doc('kv/'+k);if(f)return cl.assets.upload(f).then(function(r){return ref.set({asset:r.id})});return ref.set({v:v})}
+function delKv(k){if(!cl)return lDelKv(k);return cl.db.doc('kv/'+k).delete()}
+function migrate(){
+ return lAll().then(function(a){return a.reduce(function(p,it){return p.then(function(){
+  var o=clean(it);
+  var pre=it.blob?cl.assets.upload(it.blob).then(function(r){o.asset=r.id}):Promise.resolve();
+  return pre.then(function(){return putItem(o)}).then(function(){return lDel(it.id)})
+ }).catch(function(){})},Promise.resolve())}).then(function(){
+  return ['bg','theme','accent','cfg','cover','avatar','bio','msgs'].reduce(function(p,k){return p.then(function(){return lGet(k).then(function(v){if(v===undefined||v===null||v==='')return;return getKv(k).then(function(c){if(c!==undefined&&c!==null)return;return setKv(k,v).then(function(){return lDelKv(k)})})})}).catch(function(){})},Promise.resolve())})}
+
+/* background */
+var bgUrl=null;
+function setBg(v){document.body.style.setProperty('--bg',v)}
+function applyBg(b){if(bgUrl){URL.revokeObjectURL(bgUrl);bgUrl=null}
+ if(!b){document.body.style.removeProperty('--bg');return}
+ if(b.blob){bgUrl=URL.createObjectURL(b.blob);setBg('url('+bgUrl+') center/cover fixed')}else if(b.url)setBg('url('+b.url+') center/cover fixed');else setBg(b.css)}
+var presets=['#f0f2f5','#1c1e21','linear-gradient(135deg,#667eea,#764ba2)','linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#43e97b,#38f9d7)','linear-gradient(135deg,#fa709a,#fee140)','linear-gradient(135deg,#0f2027,#2c5364)'];
+var sw=$('#sw');presets.forEach(function(p){var b=document.createElement('button');b.style.background=p;b.setAttribute('aria-label','Background '+p);b.onclick=function(){var o={css:p};applyBg(o);setKv('bg',o)};sw.appendChild(b)});
+$('#col').oninput=function(e){var o={css:e.target.value};applyBg(o);setKv('bg',o)};
+$('#bgf').onchange=function(e){var f=e.target.files[0];if(!f)return;var o={blob:f};applyBg(o);setKv('bg',o);toast('Background updated')};
+$('#bgReset').onclick=function(){applyBg(null);delKv('bg')};
+$('#bgClose').onclick=function(){$('#dlg').close()};
+/* full editor */
+var cfg={},editing=false,tabNow='general',pt;
+var MENU=[['home','Home'],['photo','Photo'],['video','Video'],['about','About'],['contact','Contact']];
+function rgba(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function qa(s){return esc(String(s)).replace(/"/g,'&quot;')}
+function persist(){clearTimeout(pt);pt=setTimeout(function(){setKv('cfg',cfg)},600)}
+function applyCfg(){
+ var s=document.documentElement.style;function set(k,v){if(v===''||v==null)s.removeProperty(k);else s.setProperty(k,v)}
+ set('--ink',cfg.ink);set('--card',cfg.cardcol?rgba(cfg.cardcol,(cfg.cardop==null?92:cfg.cardop)/100):'');
+ set('--glass',(cfg.barcol||cfg.barop!=null)?rgba(cfg.barcol||'#ffffff',(cfg.barop==null?42:cfg.barop)/100):'');
+ set('--r',cfg.rad!=null?cfg.rad+'px':'');set('--font',cfg.font);set('--fs',cfg.fs?cfg.fs+'px':'');
+ $('#dyn').textContent=cfg.cols?'.grid{grid-template-columns:repeat('+cfg.cols+',1fr)!important}':'';
+ var b=cfg.brand||'Shakil Zone';$('.logo').textContent=b;document.title=b;
+ MENU.forEach(function(m){var a=$('nav a[data-p='+m[0]+']'),c=(cfg.menu||{})[m[0]]||{};a.textContent=c.l||m[1];a.style.display=c.s===0?'none':''});
+ document.body.classList.toggle('editing',!!editing);document.body.classList.toggle('noanim',cfg.anim===false);$('#ft').textContent=cfg.footer||''}
+function fld(l,h){return '<label style="display:block;margin:8px 0">'+l+h+'</label>'}
+function ci(l,k,t,def,x){var v=cfg[k]==null?def:cfg[k];return fld(l,'<input type="'+t+'" data-c="'+k+'"'+((t==='range')?' data-n="1"':'')+' '+(x||'')+' value="'+qa(v)+'">')}
+function cs(l,k,o,n){var v=cfg[k]==null?o[0][0]:cfg[k];return fld(l,'<select data-c="'+k+'"'+(n?' data-n="1"':'')+' style="width:100%;padding:8px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px">'+o.map(function(x){return '<option value="'+qa(x[0])+'"'+(String(x[0])===String(v)?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>')}
+function panel(){
+ if(tabNow==='general'){stPanel();return}if(tabNow==='content'){contentPanel();return}if(tabNow==='users'){usersPanel();return}if(tabNow==='backup'){backupPanel();return}
+ var h='';
+ if(tabNow==='menu'){
+  h+=ci('Site name','brand','text','Shakil Zone');
+  h+='<div>Menu items (tick to show, type to rename)</div>';
+  MENU.forEach(function(m){var c=(cfg.menu||{})[m[0]]||{};h+='<div class="row"><input type="checkbox" data-mv="'+m[0]+'"'+(c.s===0?'':' checked')+'><input type="text" style="flex:1;width:auto" data-ml="'+m[0]+'" value="'+qa(c.l||m[1])+'"></div>'});
+  h+=ci('Menu bar transparency (0 = clear)','barop','range',42,'min="0" max="100"')+ci('Menu bar color','barcol','color','#ffffff');
+ }else if(tabNow==='color'){
+  h+=ci('Text color','ink','color','#1c1e21')+ci('Card color','cardcol','color','#ffffff')+ci('Card transparency (100 = solid)','cardop','range',92,'min="10" max="100"');
+  h+='<div class="row"><button class="btn alt sm" id="openTheme">🎨 Theme, accent &amp; background…</button><button class="btn alt sm" id="rstC">Reset colors</button></div>';
+ }else if(tabNow==='design'){
+  h+=cs('Font','font',[['','Default'],['Georgia,serif','Serif'],['Trebuchet MS,sans-serif','Trebuchet'],['Courier New,monospace','Typewriter'],['Comic Sans MS,cursive','Handwriting']]);
+  h+=ci('Text size','fs','range',15,'min="12" max="22"')+ci('Corner roundness','rad','range',12,'min="0" max="30"');
+  h+=cs('Photo and video columns','cols',[[0,'Auto'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],1);
+  h+='<div class="row"><button class="btn alt sm" id="rstD">Reset design</button></div>';
+ }else{
+  h+='<p>Add a table to your Home page. Then turn on <b>Edit mode</b> to type in cells and use ➕ Row, ➕ Column, − Row and − Column.</p><div class="row"><button class="btn" id="addTable">➕ Add table to Home</button></div>';
+ }
+ $('#tp').innerHTML=h}
+function tabsPaint(){document.querySelectorAll('#tabs [data-tab]').forEach(function(b){b.classList.toggle('alt',b.dataset.tab!==tabNow)})}
+function openEd(){tabsPaint();panel();var d=$('#ed');if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
+function resetCfg(keys){keys.forEach(function(k){delete cfg[k]});applyCfg();persist();panel()}
+$('#fab').onclick=openEd;
+$('#edx').onclick=function(){$('#ed').close()};
+$('#tabs').onclick=function(e){var t=e.target.dataset&&e.target.dataset.tab;if(t){tabNow=t;tabsPaint();panel()}};
+$('#em').onchange=function(){editing=this.checked;applyCfg();show();if(editing)toast('Edit mode on. Look for ✏ Edit on posts.')};
+function onField(e){var t=e.target,k=t.dataset.c;
+ if(k)cfg[k]=t.dataset.n?+t.value:t.value;
+ else if(t.dataset.ml){cfg.menu=cfg.menu||{};(cfg.menu[t.dataset.ml]=cfg.menu[t.dataset.ml]||{}).l=t.value}
+ else if(t.dataset.mv){cfg.menu=cfg.menu||{};(cfg.menu[t.dataset.mv]=cfg.menu[t.dataset.mv]||{}).s=t.checked?1:0}
+ else return;
+ applyCfg();persist()}
+$('#tp').addEventListener('input',onField);$('#tp').addEventListener('change',onField);
+$('#tp').addEventListener('click',function(e){var id=e.target.id;
+ if(id==='openTheme'){$('#ed').close();$('#dlg').showModal()}
+ else if(id==='rstC')resetCfg(['ink','cardcol','cardop','barop','barcol']);
+ else if(id==='rstD')resetCfg(['font','fs','rad','cols']);
+ else if(id==='addTable'){putItem({type:'table',title:'My table',rows:[{c:['','','']},{c:['','','']},{c:['','','']}],likes:0,comments:[],date:Date.now()}).then(function(){editing=true;$('#em').checked=true;applyCfg();$('#ed').close();location.hash='home';return load()})}});
+function aboutFill(){var p=$('#abp');if(!p)return;p.style.whiteSpace='pre-wrap';p.textContent=cfg.about||'Welcome to Shakil Zone, a place to share photos, videos and thoughts. Post on the Home feed, build your Photo and Video galleries, and like, comment, upload and download anything you want. Tap the ✏ button to edit the whole site.';if(editing){p.contentEditable='true';p.style.outline='1px dashed var(--brand)';p.onblur=function(){cfg.about=p.innerText;persist()}}}
+/* settings */
+function srow(t,k,def,help){var v=cfg[k]==null?def:cfg[k];return '<label class="row" style="justify-content:space-between;margin:10px 0"><span>'+t+(help?'<br><small style="color:var(--muted)">'+help+'</small>':'')+'</span><input type="checkbox" data-sk="'+k+'"'+(v?' checked':'')+'></label>'}
+function stPanel(){
+ var H='<h4 style="margin:14px 0 4px">',h=H+'Account</h4>';
+ h+=user?'<div>Logged in as <b>'+esc(user)+'</b></div><div class="row"><button class="btn alt sm" id="stCp">Change password</button><button class="btn alt sm" id="stLo">Logout</button></div><div id="stcp"></div>':'<div class="row"><button class="btn sm" id="stLi">Login or create account</button></div>';
+ h+=H+'Site</h4>'+ci('Footer text','footer','text','')+srow('Visitors can upload and post','upl',true)+srow('Lock site: login required to view','lock',false,'Log in first, or you will need to create an account');
+ h+=H+'Downloads &amp; privacy</h4>'+srow('Show Download buttons','showDl',true)+srow('Login required to download','reqLogin',true,'People must log in before downloading');
+ h+=H+'Media</h4>'+srow('Autoplay videos (muted)','autoplay',false)+srow('Tap a photo to open it large','zoomTap',true);
+ h+=H+'Appearance</h4>'+srow('Animate the site name','anim',true)+'<div class="row"><button class="btn alt sm" id="stTheme">🎨 Theme &amp; background</button></div>';
+ h+=H+'Reset</h4><div class="row"><button class="btn alt sm" id="stRst">Reset all edits and options</button></div>';
+ $('#tp').innerHTML=h}
+function stOpen(){tabNow='general';openEd()}
+$('#setBtn').onclick=stOpen;$('#stx').onclick=function(){$('#st').close()};
+$('#tp').addEventListener('change',function(e){var k=e.target.dataset.sk;if(k){cfg[k]=e.target.checked;applyCfg();persist();show()}});
+$('#tp').addEventListener('click',function(e){var id=e.target.id,c=function(){$('#ed').close()};
+ if(id==='stLo'){setUser(null);toast('Logged out');stPanel()}
+ else if(id==='stLi'){c();openAuth('login')}
+ else if(id==='stTheme'){c();$('#dlg').showModal()}
+ else if(id==='stEdit'){c();openEd()}
+ else if(id==='stRst'){if(e.target.dataset.s){cfg={};applyCfg();persist();stPanel();show()}else{e.target.dataset.s=1;e.target.textContent='Tap again to reset everything'}}
+ else if(id==='stCp'){$('#stcp').innerHTML='<input type="password" id="op" placeholder="Current password" style="margin-top:8px"><input type="password" id="np" placeholder="New password (6+ characters)" style="margin-top:6px"><div class="row"><button class="btn sm" id="stCs">Save</button></div><div id="stm" style="font-size:13px;color:var(--muted)"></div>'}
+ else if(id==='stCs'){var m=$('#stm'),op=$('#op').value,np=$('#np').value;if(np.length<6){m.textContent='New password must be at least 6 characters.';return}
+  emailKey(user).then(function(k){return getAcct(k).then(function(a){if(!a){m.textContent='Account not found.';return}
+   return hashPw(op,unhex(a.salt)).then(function(h){if(h!==a.hash){m.textContent='Current password is wrong.';return}
+    var s=crypto.getRandomValues(new Uint8Array(16));return hashPw(np,s).then(function(h2){return setAcct(k,{email:user,salt:hex(s),hash:h2})}).then(function(){toast('Password changed');stPanel()})})})}).catch(function(){m.textContent='Something went wrong.'})}});
+/* full control panels */
+var RW='<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:6px">';
+function contentPanel(){
+ var s=items.slice().sort(function(a,b){return b.date-a.date}),h='<p>'+items.length+' item(s). Tap 🗑 twice to delete.</p>';
+ s.forEach(function(it){var ic=it.type==='photo'?'📷':it.type==='video'?'🎬':it.type==='table'?'▦':'📝';
+  h+=RW+'<span>'+ic+' '+esc((it.text||it.title||it.name||'(no text)').slice(0,40))+'<br><small style="color:var(--muted)">'+ago(it.date)+'</small></span><button class="btn alt sm" data-del="'+qa(it.id)+'">🗑</button></div>'});
+ $('#tp').innerHTML=h}
+function usersPanel(){
+ if(!cl){$('#tp').innerHTML='<p>The account list needs online sync. Open the site while signed in to Claude.</p>';return}
+ $('#tp').innerHTML='<p>Loading…</p>';
+ cl.db.collection('accounts').get().then(function(s){if(tabNow!=='users')return;var h='<p>'+s.size+' account(s). Tap 🗑 twice to remove one.</p>';
+  s.docs.forEach(function(d){h+=RW+'<span>'+esc(d.data().email||'?')+'</span><button class="btn alt sm" data-ua="'+qa(d.id)+'">🗑</button></div>'});
+  $('#tp').innerHTML=h}).catch(function(){if(tabNow==='users')$('#tp').innerHTML='<p>Could not load accounts.</p>'})}
+function backupPanel(){$('#tp').innerHTML='<p>Save a backup of your posts, tables and settings. Photos and videos stay in your account. Importing twice adds the posts twice.</p><div class="row"><button class="btn" id="bkE">⬇ Export backup</button><label class="btn alt">⬆ Import backup<input type="file" id="bkI" accept=".json" hidden></label></div><div id="bkm" style="font-size:13px;color:var(--muted);margin-top:8px"></div>'}
+$('#tp').addEventListener('click',function(e){var t=e.target,d=t.dataset||{};
+ if(d.del!==undefined){if(d.s){var it=items.filter(function(x){return String(x.id)===d.del})[0];delItem(it?it.id:d.del,it).then(load).then(contentPanel)}else{d.s=1;t.textContent='Tap again'}}
+ else if(d.ua!==undefined){if(d.s){cl.db.doc('accounts/'+d.ua).delete().then(usersPanel)}else{d.s=1;t.textContent='Tap again'}}
+ else if(t.id==='bkE'){if(!dl){toast('Download is not available here');return}dl.save({filename:'shakil-zone-backup.json',data:JSON.stringify({v:1,cfg:cfg,items:items.map(clean)},null,1)}).then(function(){toast('Backup saved')}).catch(function(x){if(x&&x.code!=='declined')toast('Could not save backup')})}});
+$('#tp').addEventListener('change',function(e){if(e.target.id!=='bkI')return;var f=e.target.files[0];if(!f)return;var m=$('#bkm');m.textContent='Importing…';
+ f.text().then(function(tx){var j=JSON.parse(tx);if(!j||!Array.isArray(j.items))throw 0;if(j.cfg){cfg=j.cfg;applyCfg();persist()}
+  return j.items.reduce(function(p,it){return p.then(function(){return putItem(it)})},Promise.resolve()).then(function(){return load()}).then(function(){m.textContent='Imported '+j.items.length+' item(s).'})}).catch(function(){m.textContent='That file is not a Shakil Zone backup.'})});
+function fxCss(it){var f=it.fx;return f?'filter:brightness('+f.b+'%) contrast('+f.c+'%) saturate('+f.s+'%) blur('+f.bl+'px) grayscale('+f.g+'%)':''}
+function replaceFile(it,f){var t=f.type.indexOf('video')===0?'video':f.type.indexOf('image')===0?'photo':null;if(!t){toast('Choose a photo or video');return}toast('Uploading…');
+ (cl?cl.assets.upload(f).then(function(r){if(it.asset)cl.assets.delete(it.asset).catch(function(){});it.asset=r.id}):Promise.resolve().then(function(){it.blob=f})).then(function(){it.type=t;it.name=f.name;delete it.fx;return putItem(it)}).then(load).catch(function(e){toast('Failed: '+((e&&e.message)||'error'))})}
+function editor(it,d){
+ var old=d.querySelector('.ed');if(old){old.remove();return}
+ var e=document.createElement('div');e.className='ed';
+ var fx=it.fx||{b:100,c:100,s:100,bl:0,g:0};
+ var h='<textarea rows="2" placeholder="Text / caption">'+esc(it.text||'')+'</textarea>';
+ if(it.type==='photo')h+=[['b','Brightness',50,150],['c','Contrast',50,150],['s','Color',0,200],['bl','Blur',0,10],['g','Black &amp; white',0,100]].map(function(r){return '<label>'+r[1]+'<input type="range" data-fx="'+r[0]+'" min="'+r[2]+'" max="'+r[3]+'" value="'+fx[r[0]]+'"></label>'}).join('');
+ h+='<div class="row"><label class="btn alt sm">🔁 Replace file<input type="file" accept="image/*,video/*" hidden></label><button class="btn sm" data-s="1">Save</button></div>';
+ e.innerHTML=h;d.appendChild(e);
+ var img=d.querySelector('img');
+ e.addEventListener('input',function(ev){var t=ev.target;if(t.dataset.fx){fx[t.dataset.fx]=+t.value;it.fx=fx;if(img)img.style.cssText=fxCss(it)}});
+ e.querySelector('input[type=file]').onchange=function(){var f=this.files[0];if(f)replaceFile(it,f)};
+ e.querySelector('[data-s]').onclick=function(){it.text=e.querySelector('textarea').value.trim();putItem(it).then(show)}}
+function tableEl(it){
+ var d=document.createElement('div');d.className='card';d.dataset.k='table';d.dataset.t=(it.title||'').toLowerCase();
+ var rows=it.rows||[],ed=editing,n=rows[0]?rows[0].c.length:1;
+ var h='<div class="post-h"><div class="av">▦</div><div><b class="tt"'+(ed?' contenteditable':'')+'>'+esc(it.title||'Table')+'</b><small>'+ago(it.date)+'</small></div></div><div style="overflow-x:auto"><table class="tb"><tbody>'+rows.map(function(r,i){return '<tr>'+r.c.map(function(c,j){return '<td'+(ed?' contenteditable':'')+' data-i="'+i+'" data-j="'+j+'">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+ if(ed)h+='<div class="acts"><button class="btn alt sm" data-t="ar">➕ Row</button><button class="btn alt sm" data-t="ac">➕ Column</button><button class="btn alt sm" data-t="dr">− Row</button><button class="btn alt sm" data-t="dc">− Column</button><button class="btn alt sm" data-t="del" style="margin-left:auto">🗑</button></div>';
+ d.innerHTML=h;
+ d.addEventListener('focusout',function(e){var t=e.target;if(t.dataset&&t.dataset.i!==undefined){it.rows[+t.dataset.i].c[+t.dataset.j]=t.textContent;putItem(it)}else if(t.className==='tt'&&ed){it.title=t.textContent;putItem(it)}});
+ d.addEventListener('click',function(e){var a=e.target.dataset&&e.target.dataset.t;if(!a)return;
+  if(a==='ar')rows.push({c:Array(n).fill('')});
+  else if(a==='ac')rows.forEach(function(r){r.c.push('')});
+  else if(a==='dr'){if(rows.length>1)rows.pop()}
+  else if(a==='dc'){if(n>1)rows.forEach(function(r){r.c.pop()})}
+  else if(a==='del'){if(e.target.dataset.s){delItem(it.id,it).then(load)}else{e.target.dataset.s=1;e.target.textContent='Tap again to delete'}return}
+  it.rows=rows;putItem(it).then(show)});
+ return d}
+var root=document.documentElement;
+function setTheme(t){if(t==='light'||t==='dark')root.setAttribute('data-theme',t);else root.removeAttribute('data-theme')}
+function setAccent(c){if(c){root.style.setProperty('--brand',c);root.style.setProperty('--brand-ink','#fff')}else{root.style.removeProperty('--brand');root.style.removeProperty('--brand-ink')}}
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){setTheme(b.dataset.t);setKv('theme',b.dataset.t)}});
+['','#e91e63','#9c27b0','#009688','#ff9800','#4caf50','#f44336','#111111'].forEach(function(c){var b=document.createElement('button');b.style.background=c||'#1877f2';b.setAttribute('aria-label','Accent '+(c||'default'));b.onclick=function(){setAccent(c);setKv('accent',c)};$('#acc').appendChild(b)});
+var lb=$('#lb'),lbi=lb.querySelector('img');
+lbi.onclick=function(e){e.stopPropagation();lbi.classList.toggle('z')};
+lb.onclick=function(){lb.hidden=true;lbi.classList.remove('z')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)lb.onclick()});
+function zoomImg(src){lbi.src=src;lbi.classList.remove('z');lb.hidden=false}
+
+/* login: needed to download */
+var user=null,mode='login',pending=null;
+try{user=localStorage.getItem('sz_user')}catch(e){}
+function enc(s){return new TextEncoder().encode(s)}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function unhex(s){return new Uint8Array(s.match(/../g).map(function(h){return parseInt(h,16)}))}
+function hashPw(pw,salt){return crypto.subtle.importKey('raw',enc(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:100000,hash:'SHA-256'},k,256)}).then(hex)}
+function emailKey(e){return crypto.subtle.digest('SHA-256',enc(e)).then(hex)}
+function getAcct(k){if(!cl)return lGet('acct_'+k);return cl.db.doc('accounts/'+k).get().then(function(s){return s.exists?s.data():undefined})}
+function setAcct(k,v){if(!cl)return lSet('acct_'+k,v);return cl.db.doc('accounts/'+k).set(v)}
+function paintLogin(){$('#loginBtn').textContent=user?'👤 '+user.split('@')[0]+' · Logout':'🔐 Login'}
+function setUser(u){user=u;try{if(u)localStorage.setItem('sz_user',u);else localStorage.removeItem('sz_user')}catch(e){}paintLogin();if(cfg.lock)show()}
+function openAuth(m){mode=m;$('#at').textContent=m==='login'?'🔐 Login':'📝 Create account';$('#ago').textContent=m==='login'?'Login':'Create account';$('#asw').textContent=m==='login'?'New here? Create account':'I have an account';$('#am').textContent='';var d=$('#auth');if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
+function finish(e,msg){$('#ap').value='';$('#auth').close();setUser(e);toast(msg);if(pending){var it=pending;pending=null;download(it)}}
+$('#loginBtn').onclick=function(){if(user){setUser(null);toast('Logged out');return}openAuth('login')};
+$('#asw').onclick=function(){openAuth(mode==='login'?'signup':'login')};
+$('#ax').onclick=function(){pending=null;$('#auth').close()};
+$('#ago').onclick=function(){
+ var e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value,m=$('#am');
+ if(!/^\S+@\S+\.\S+$/.test(e)){m.textContent='Enter a valid email.';return}
+ if(p.length<6){m.textContent='Password must be at least 6 characters.';return}
+ m.textContent='Please wait…';
+ emailKey(e).then(function(k){return getAcct(k).then(function(a){
+  if(mode==='signup'){if(a){m.textContent='This email already has an account. Please log in.';return}
+   var salt=crypto.getRandomValues(new Uint8Array(16));
+   return hashPw(p,salt).then(function(h){return setAcct(k,{email:e,salt:hex(salt),hash:h})}).then(function(){finish(e,'Account created')})}
+  if(!a){m.textContent='No account found. Create one first.';return}
+  return hashPw(p,unhex(a.salt)).then(function(h){if(h!==a.hash){m.textContent='Wrong email or password.';return}finish(e,'Logged in')})})}).catch(function(){m.textContent='Something went wrong. Please try again.'})};
+paintLogin();
+
+/* downloads */
+var dl=null,okExt=['gif','png','jpg','jpeg','webp','mp4','webm','mov'];
+function download(it){
+ if(!user&&cfg.reqLogin!==false){pending=it;openAuth('login');$('#am').textContent='Please log in to download.';return}
+ if(!dl){toast('Download is not available here');return}
+ var ext=((it.name||'').split('.').pop()||'').toLowerCase();
+ if(okExt.indexOf(ext)<0)ext=it.type==='video'?'mp4':'jpg';
+ var base=(it.name||('shakil-zone-'+it.id)).replace(/\.[^.]+$/,'')||'shakil-zone';
+ (it.blob?Promise.resolve(it.blob):fetch(it.url).then(function(r){return r.blob()})).then(function(b){return dl.save({filename:base+'.'+ext,data:b})}).then(function(){toast('Saved')}).catch(function(e){if(e&&e.code!=='declined')toast('Could not save: '+(e.message||'error'))})}
+
+/* items */
+var items=[];
+function ago(t){var s=(Date.now()-t)/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return new Date(t).toLocaleDateString()}
+var urls=[];
+function postEl(it,compact){
+ var d=document.createElement('div');d.className='card post';d.dataset.k=it.type;d.dataset.t=((it.text||'')+' '+(it.name||'')+' '+(it.comments||[]).join(' ')).toLowerCase();
+ var media='';
+ if(it.blob||it.url){if(it.blob){it._u=URL.createObjectURL(it.blob);urls.push(it._u)}else it._u=it.url;media=it.type==='video'?'<video controls preload="metadata"'+(cfg.autoplay?' autoplay muted loop playsinline':'')+' src="'+it._u+'"></video>':'<img alt="" src="'+it._u+'" style="'+fxCss(it)+'">'}
+ var cms=(it.comments||[]).map(function(c){return '<p>'+esc(c)+'</p><br>'}).join('');
+ d.innerHTML='<div class="post-h"><div class="av">S</div><div><b>Shakil Zone</b><small>'+ago(it.date)+(it.type==='photo'?' · 📷 Photo':it.type==='video'?' · 🎬 Video':'')+'</small></div></div>'+
+  (it.text?'<div>'+esc(it.text)+'</div>':'')+media+
+  '<div class="acts"><button class="btn alt sm" data-a="like">👍 Like '+(it.likes||0)+'</button><button class="btn alt sm" data-a="cm">💬 Comment</button>'+
+  ((it.blob||it.url)&&cfg.showDl!==false?'<button class="btn alt sm" data-a="dl">⬇ Download</button>':'')+(editing?'<button class="btn alt sm" data-a="ed">✏ Edit</button>':'')+'<button class="btn alt sm" data-a="del" style="margin-left:auto">🗑</button></div>'+
+  '<div class="cm">'+cms+'</div><div class="row" hidden><input type="text" placeholder="Write a comment…"><button class="btn sm" data-a="send">Send</button></div>';
+ d.onclick=function(e){if(e.target.tagName==='IMG'&&cfg.zoomTap!==false){zoomImg(e.target.src);return}var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;
+  if(a==='like'){it.likes=(it.likes||0)+1;putItem(it).then(show)}
+  else if(a==='cm'){var r=d.querySelector('.row');r.hidden=!r.hidden;if(!r.hidden)r.querySelector('input').focus()}
+  else if(a==='send'){var v=d.querySelector('input').value.trim();if(!v)return;(it.comments=it.comments||[]).push(v);putItem(it).then(show)}
+  else if(a==='dl')download(it);else if(a==='ed')editor(it,d);
+  else if(a==='del'){if(d.dataset.sure){delItem(it.id,it).then(function(){toast('Deleted');load()})}else{d.dataset.sure=1;e.target.textContent='Tap again to delete';setTimeout(function(){delete d.dataset.sure;e.target.textContent='🗑'},3000)}}};
+ return d}
+
+function addFiles(files,text,kind){
+ var jobs=[];toast('Uploading…');
+ Array.prototype.forEach.call(files,function(f){
+  var t=f.type.indexOf('video')===0?'video':f.type.indexOf('image')===0?'photo':null;
+  if(!t||(kind&&t!==kind)){toast('Skipped '+f.name+' (wrong file type)');return}
+  jobs.push((cl?cl.assets.upload(f).then(function(r){return {asset:r.id}}):Promise.resolve({blob:f})).then(function(x){var o={type:t,name:f.name,text:text||'',likes:0,comments:[],date:Date.now()};if(x.asset)o.asset=x.asset;else o.blob=x.blob;return putItem(o)}).catch(function(e){toast('Upload failed: '+((e&&e.message)||'error'))}))});
+ if(!jobs.length)return Promise.resolve();
+ return Promise.all(jobs).then(function(){toast('Uploaded ✔ It is also on your Home page');return load()})}
+
+function uploadBox(kind){if(cfg.upl===false)return document.createElement('span');
+ var c=document.createElement('div');c.className='card';
+ var lbl=kind==='photo'?'photos':kind==='video'?'videos':'a photo or video';
+ c.innerHTML='<textarea rows="'+(kind?2:3)+'" placeholder="'+(kind?'Add a caption (optional)…':'What’s on your mind?')+'"></textarea>'+
+ '<div class="row"><label class="btn alt sm">📎 Choose '+lbl+'<input type="file" hidden multiple '+(kind==='photo'?'accept="image/*"':kind==='video'?'accept="video/*"':'accept="image/*,video/*"')+'></label><button class="btn sm" style="margin-left:auto">'+(kind?'Upload':'Post')+'</button></div><div class="sel" style="color:var(--muted);font-size:13px;margin-top:6px"></div>';
+ var inp=c.querySelector('input'),ta=c.querySelector('textarea'),sel=c.querySelector('.sel');
+ inp.onchange=function(){sel.textContent=inp.files.length?inp.files.length+' file(s) selected. Press '+(kind?'Upload':'Post')+' to add:':'';Array.prototype.slice.call(inp.files,0,6).forEach(function(f){var u=URL.createObjectURL(f);urls.push(u);var e=document.createElement(f.type.indexOf('video')===0?'video':'img');e.src=u;e.muted=true;e.style.cssText='height:70px;border-radius:6px;margin:6px 6px 0 0;vertical-align:middle';sel.appendChild(e)})};
+ c.querySelector('.btn:not(.alt)').onclick=function(){
+  var txt=ta?ta.value.trim():'';
+  if(!inp.files.length&&(kind||!txt)){toast(kind?'Choose a file first':'Add some text or a file first');return}
+  if(!inp.files.length){putItem({type:'text',text:txt,likes:0,comments:[],date:Date.now()}).then(load);return}
+  addFiles(inp.files,txt,kind)};
+ return c}
+
+function profileEl(){
+ var c=document.createElement('div');c.className='card';
+ var ph=items.filter(function(i){return i.type==='photo'}).length,vd=items.filter(function(i){return i.type==='video'}).length;
+ c.innerHTML='<div class="cover"></div><div class="pr"><div class="pav">S</div><div><b class="pn">Shakil Zone</b><div class="stat">'+ph+' photos · '+vd+' videos · '+items.length+' posts</div></div></div><input type="text" class="bioin" placeholder="Write your bio…" maxlength="160"><div class="row"><label class="btn alt sm">🖼 Cover photo<input type="file" accept="image/*" hidden data-k="cover"></label><label class="btn alt sm">👤 Profile picture<input type="file" accept="image/*" hidden data-k="avatar"></label></div>';
+ function setImg(k,b){var u=b.url||URL.createObjectURL(b);if(!b.url)urls.push(u);if(k==='cover')c.querySelector('.cover').style.backgroundImage='url('+u+')';else{var p=c.querySelector('.pav');p.style.backgroundImage='url('+u+')';p.textContent=''}}
+ ['cover','avatar'].forEach(function(k){getKv(k).then(function(b){if(b)setImg(k,b)})});
+ c.querySelectorAll('input[type=file]').forEach(function(i){i.onchange=function(){var f=i.files[0];if(f)setKv(i.dataset.k,f).then(function(){setImg(i.dataset.k,f)})}});
+ var bi=c.querySelector('.bioin');getKv('bio').then(function(v){if(v)bi.value=v});bi.onchange=function(){setKv('bio',bi.value)};
+ return c}
+
+function page(){return (location.hash||'#home').slice(1)}
+function show(){
+ urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+ if(cfg.lock&&!user){main.innerHTML='<div class="card empty"><h2>🔒 Members only</h2><p>Please log in to view this site.</p><button class="btn" id="lockLi">Login or create account</button></div>';$('#lockLi').onclick=function(){openAuth('login')};document.querySelectorAll('nav a').forEach(function(a){a.classList.remove('on')});return}var p=page();
+ document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.p===p)});
+ main.innerHTML='';
+ var sorted=items.slice().sort(function(a,b){return b.date-a.date});
+ if(p==='home'||!['photo','video','about','contact'].includes(p)){
+  main.appendChild(profileEl());main.appendChild(uploadBox(null));
+  if(!sorted.length)main.insertAdjacentHTML('beforeend','<div class="card empty">Nothing here yet. Share your first post above!</div>');
+  var media=sorted.filter(function(i){return i.blob||i.url}).slice(0,12);
+  if(media.length){var st=document.createElement('div');st.className='card';st.innerHTML='<b>Latest photos &amp; videos</b><div class="strip"></div>';var sp=st.querySelector('.strip');media.forEach(function(it){var u=it.url;if(!u){u=URL.createObjectURL(it.blob);urls.push(u)}var e=document.createElement(it.type==='video'?'video':'img');e.src=u;if(it.type==='video'){e.controls=true;e.preload='metadata'}else e.onclick=function(){zoomImg(u)};sp.appendChild(e)});main.appendChild(st)}
+  var sc=document.createElement('div');sc.className='card';sc.innerHTML='<input type="text" placeholder="🔍 Search posts…"><div class="row"><button class="btn sm" data-f="all">All</button><button class="btn alt sm" data-f="photo">📷 Photos</button><button class="btn alt sm" data-f="video">🎬 Videos</button><button class="btn alt sm" data-f="text">📝 Posts</button></div>';main.appendChild(sc);
+  var feed=document.createElement('div');main.appendChild(feed);
+  sorted.forEach(function(it){feed.appendChild(it.type==='table'?tableEl(it):postEl(it))});
+  var tab='all',inp0=sc.firstChild;
+  var filt=function(){var q=inp0.value.toLowerCase();Array.prototype.forEach.call(feed.children,function(c){c.hidden=(tab!=='all'&&c.dataset.k!==tab)||(!!q&&(c.dataset.t||'').indexOf(q)<0)})};
+  inp0.oninput=filt;
+  sc.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){tab=b.dataset.f;sc.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('alt',x!==b)});filt()}});
+ }else if(p==='photo'||p==='video'){
+  main.insertAdjacentHTML('beforeend','<h2 class="card">'+(p==='photo'?'📷 Photos':'🎬 Videos')+'</h2>');
+  main.appendChild(uploadBox(p));
+  var l=sorted.filter(function(i){return i.type===p});
+  if(!l.length)main.insertAdjacentHTML('beforeend','<div class="card empty">No '+p+'s yet.</div>');
+  var g=document.createElement('div');g.className=p==='photo'?'grid':'';
+  l.forEach(function(it){g.appendChild(postEl(it))});main.appendChild(g);
+ }else if(p==='about'){
+  main.innerHTML='<div class="card"><h2>About Shakil Zone</h2><p id="abp"></p></div>';aboutFill();if(0)main.innerHTML='<div class="card"><h2>About Shakil Zone</h2><p>Welcome to Shakil Zone, a place to share photos, videos and thoughts. Post on the Home feed, build your Photo and Video galleries, and like, comment, upload and download anything you want.</p><p>Use the <b>Edit Option</b> button in the menu to change the background to your own color or picture.</p></div>';
+ }else{
+  main.innerHTML='<div class="card"><h2>Contact</h2><input type="text" id="cn" placeholder="Your name"><div class="row"><input type="email" id="ce" placeholder="Your email"></div><div class="row"><textarea id="cmsg" rows="4" placeholder="Your message"></textarea></div><div class="row"><button class="btn" id="cs">Send message</button></div></div>'+
+  '<div id="inbox"></div>';
+  getKv('msgs').then(function(m){m=m||[];var b=$('#inbox');if(b&&m.length)b.innerHTML='<div class="card"><b>Saved messages (on this device)</b>'+m.map(function(x){return '<p><b>'+esc(x.n)+'</b> ('+esc(x.e)+'): '+esc(x.t)+'</p>'}).join('')+'</div>'});
+  $('#cs').onclick=function(){var n=$('#cn').value.trim(),e=$('#ce').value.trim(),t=$('#cmsg').value.trim();if(!n||!t){toast('Please add your name and message');return}
+   getKv('msgs').then(function(m){m=m||[];m.unshift({n:n,e:e,t:t});return setKv('msgs',m)}).then(function(){toast('Message saved');show()})}}
+ window.scrollTo(0,0)}
+
+function load(){return allItems().then(function(a){items=a;show()})}
+window.addEventListener('hashchange',show);
+
+open().then(function(){return Promise.all([getKv('bg'),getKv('theme'),getKv('accent'),getKv('cfg')])}).then(function(r){if(r[3]){cfg=r[3];applyCfg()}if(r[0])applyBg(r[0]);if(r[1])setTheme(r[1]);if(r[2])setAccent(r[2]);return load()}).then(initCloud);
+function initCloud(){
+ if(!(window.claude&&claude.use))return;
+ var t=new Promise(function(res){setTimeout(function(){res(null)},8000)});
+ Promise.race([Promise.all([claude.use('db'),claude.use('assets')]),t]).then(function(r){
+  if(!r||!r[0]||!r[1]){toast('Sync is not available here, saving on this device only');return}
+  cl={db:r[0],assets:r[1]};
+  return migrate().then(function(){return Promise.all([getKv('bg'),getKv('theme'),getKv('accent'),getKv('cfg')])}).then(function(s){if(s[3]){cfg=s[3];applyCfg()}
+   if(s[0])applyBg(s[0]);if(s[1])setTheme(s[1]);if(s[2]!==undefined&&s[2]!==null)setAccent(s[2]);return load()}).then(function(){toast('☁ Synced across your devices')})
+ }).catch(function(){cl=null;toast('Sync failed, saving on this device only');load()})}
+if(window.claude&&claude.use){claude.use('downloads').then(function(d){dl=d}).catch(function(){})}
+})();
+</script>
+</body>
+</html>
